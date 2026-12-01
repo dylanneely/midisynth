@@ -1,5 +1,5 @@
 # build VST3 for all platforms, add AU on MacOS
-set(PLUGIN_FORMATS VST3)
+set(PLUGIN_FORMATS AAX VST3 Standalone)
 if (CMAKE_SYSTEM_NAME STREQUAL Darwin)
   LIST(APPEND PLUGIN_FORMATS AU)
 endif()
@@ -8,7 +8,7 @@ endif()
 # system. This setup should be done before calling `juce_add_plugin`.
 
 # juce_set_vst2_sdk_path(...)
-# juce_set_aax_sdk_path(...)
+juce_set_aax_sdk_path("/Applications/aax-sdk-2-10-0")
 
 # `juce_add_plugin` adds a static library target with the name passed as the first argument
 # (RNBOAudioPlugin here). This target is a normal CMake target, but has a lot of extra properties set
